@@ -2,7 +2,7 @@
 
 > Full-stack demo store built with Express, SQLite and vanilla JavaScript.
 
-**Live demo:** (https://codealpha-store-02do.onrender.com)· CodeAlpha Full Stack internship
+**Live demo:**(https://codealpha-store-02do.onrender.com/)· CodeAlpha Full Stack internship
 
 > Demo only: no real payments are processed.
 
