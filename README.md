@@ -1,45 +1,72 @@
-# ShopAlpha — Updated E-Commerce Store (v2.1)
+# ShopAlpha: E-Commerce Store
 
-A local full-stack e-commerce demo built with Node.js, Express, SQLite, and vanilla JavaScript.
+> Full-stack demo store built with Express, SQLite and vanilla JavaScript.
 
-## What's updated
-- Replaced the eight cartoon SVG product illustrations with bundled, realistic-looking studio product photos (JPG).
-- Updated the product seed data to use the JPG assets.
-- Added a startup migration that also updates image paths in an existing `store.db`.
-- Adjusted product cards and the product-detail view to display the photographs without cropping.
-- Kept the existing catalogue, search, category filters, cart, account login/registration, checkout, stock updates, and order history.
+**Live demo:** (https://codealpha-store-02do.onrender.com)· CodeAlpha Full Stack internship
 
-## Requirements
-- **Node.js 22 LTS** (recommended for this project because `better-sqlite3` uses a native binary).
-- npm (installed with Node.js).
+> Demo only: no real payments are processed.
 
-## Run on Windows PowerShell
-1. Extract the ZIP.
-2. Open PowerShell in the `CodeAlpha_EcommerceStore-v2` folder (the same folder that contains `package.json`).
-3. Check Node and npm:
-   ```powershell
-   node -v
-   npm.cmd -v
-   ```
-   If `npm.cmd` is not found but Node.js is installed in the default location, run:
-   ```powershell
-   $env:Path += ";C:\Program Files\nodejs"
-   ```
-4. Install dependencies:
-   ```powershell
-   npm.cmd install
-   ```
-5. Start the server:
-   ```powershell
-   npm.cmd start
-   ```
-6. Open **http://localhost:3001** in your browser.
+## Features
+- Product catalogue with search, category filters and price sorting
+- Product detail view
+- Register and login (bcrypt hashes, JWT valid for 7 days)
+- Cart saved in the browser
+- Checkout with server-side price and stock checks
+- Order history
 
-If PowerShell blocks `npm.ps1`, use `npm.cmd` exactly as shown above. Do not type the `>>` prompt characters.
+## Tech stack
+Node.js · Express 4 · SQLite · bcryptjs · jsonwebtoken · HTML/CSS/JavaScript · Render
 
-## Notes
-- Product photos are AI-generated illustrative demo assets, not photographs of a specific retail SKU or a guarantee of the product's exact specifications.
-- The app is a learning/demo project. It does not process real payments.
-- SQLite creates `store.db` on first run. The database is local and should not be included in a source-code submission.
-- If a server is already using port 3001, close that process or start with `$env:PORT = "3004"` and visit `http://localhost:3004`.
-- Avoid `npm audit fix --force` unless you have reviewed potential breaking dependency changes.
+## Project structure
+```text
+├── server.js      # Routes and auth
+├── db.js          # Schema, seed data, query helpers
+├── public/        # index.html, app.js, styles.css, images/
+├── render.yaml    # Render blueprint
+├── .env.example
+└── package.json
+```
+
+## Run locally
+Requires Node.js 20–22.
+```bash
+git clone https://github.com/bharath71000-max/CodeAlpha_Store.git
+cd CodeAlpha_Store
+npm ci
+npm start            # http://localhost:3001
+```
+
+## Environment variables
+
+| Name | Required | Default |
+|---|---|---|
+| `JWT_SECRET` | In production | Development-only fallback |
+| `NODE_ENV` | No | unset |
+| `PORT` | No | 3001 |
+| `DB_PATH` | No | `./store.db` |
+
+The app does not load `.env` files itself. Set variables in your shell or host dashboard.
+
+## API
+
+| Method | Route | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/register` | No | Create account |
+| POST | `/api/login` | No | Get token |
+| GET | `/api/products?q=&category=&sort=` | No | List products (`price_asc`, `price_desc`) |
+| GET | `/api/products/:id` | No | One product |
+| POST | `/api/orders` | Yes | Place order |
+| GET | `/api/orders` | Yes | My orders |
+| GET | `/health` | No | Health check |
+
+## Deployment (Render)
+1. Push to GitHub.
+2. Render → **New → Blueprint** → select the repository.
+3. `render.yaml` sets: free plan, `npm install`, `npm start`, health check `/health`, Node 22.14.0, and a generated `JWT_SECRET`.
+
+A service created by hand needs the same settings entered in the dashboard.
+
+> On the free plan the filesystem is temporary: accounts, orders and stock reset after a restart, redeploy or idle spin-down. Use a paid disk (set `DB_PATH=/var/data/store.db`) or a hosted database to keep data.
+
+## Author
+Bharath Kumar · [GitHub](https://github.com/bharath71000-max) · [LinkedIn](https://linkedin.com/in/bharath-kumar-833471391)
